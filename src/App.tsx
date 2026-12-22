@@ -1,19 +1,34 @@
-import { useState } from 'react';
+import { MantineProvider } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import { AboutSection } from './components/AboutSection';
+import { CapabilitiesSection } from './components/CapabilitiesSection';
+import { ContactModal } from './components/ContactModal';
+import { ExperienceSection } from './components/ExperienceSection';
+import { FooterSection } from './components/FooterSection';
+import { HeroSection } from './components/HeroSection';
+import { Navbar } from './components/Navbar';
+import { ProjectsSection } from './components/ProjectsSection';
+import { portfolioTheme } from './theme';
 
-import { MantineProvider, createTheme } from '@mantine/core';
-import { Navigation } from './Navigation';
-import { Hero } from './Hero';
-import './App.css';
+export function App() {
+  const [contactOpened, { open: openContact, close: closeContact }] =
+    useDisclosure(false);
 
-const theme = createTheme({
-  /** Your theme override here */
-});
-
-function App() {
   return (
-    <MantineProvider theme={theme} defaultColorScheme="dark">
-      <Navigation />
-      <Hero />
+    <MantineProvider theme={portfolioTheme} forceColorScheme="light">
+      <Navbar onOpenContact={openContact} />
+
+      <main>
+        <HeroSection onOpenContact={openContact} />
+        <ProjectsSection />
+        <ExperienceSection />
+        <AboutSection onOpenContact={openContact} />
+        <CapabilitiesSection />
+      </main>
+
+      <FooterSection onOpenContact={openContact} />
+
+      <ContactModal opened={contactOpened} onClose={closeContact} />
     </MantineProvider>
   );
 }

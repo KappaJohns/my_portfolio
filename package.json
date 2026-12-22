@@ -11,11 +11,13 @@
   },
   "dependencies": {
     "@mantine/core": "^8.3.3",
+    "@mantine/form": "^8.3.18",
     "@mantine/hooks": "^8.3.3",
     "@mantinex/mantine-logo": "^2.0.0",
     "@tabler/icons-react": "^3.35.0",
     "@types/jest": "^30.0.0",
     "@types/node": "^24.2.0",
+    "framer-motion": "^15.0.3",
     "jquery": "^3.7.1",
     "lit-element": "^4.2.1",
     "react": "^19.0.0",
